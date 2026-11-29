@@ -40,6 +40,14 @@ let
       file = "Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-IQ3_M.gguf";
       title = "Qwen3.5 9B Defiant Fable IQ3_M";
     };
+    "inkling-2-mini-iq2-xxs" = {
+      file = "Inkling-2-Mini-UD-IQ2_XXS.gguf";
+      title = "Inkling 2 Mini IQ2_XXS";
+    };
+    "inkling-2-mini-iq3-xxs" = {
+      file = "Inkling-2-Mini-UD-IQ3_XXS.gguf";
+      title = "Inkling 2 Mini IQ3_XXS";
+    };
   };
 
   # defaultContext, unless a model sets its own.
