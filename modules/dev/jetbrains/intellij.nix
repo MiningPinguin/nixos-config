@@ -67,8 +67,9 @@ in
     xdg.desktopEntries.intellij-idea = {
       name = "IntelliJ IDEA";
       exec = "intellij-idea";
-      icon = "${pkgs-stable.jetbrains.idea}/intellij-idea/bin/idea.png";
+      icon = "${pkgs-stable.jetbrains.idea}/share/icons/hicolor/128x128/apps/idea.png";
       categories = [ "Development" "IDE" ];
+      settings.StartupWMClass = "jetbrains-idea";
     };
 
     home.file.".config/intellij/config/plugins" = {
