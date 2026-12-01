@@ -7,5 +7,6 @@
     enable = true;
     openFirewall = false;
   };
-  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 22 ];
+  # 22 for SSH and the model tunnel, 3389 for KRdp (docs/desktop.md).
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 22 3389 ];
 }

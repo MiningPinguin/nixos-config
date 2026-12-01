@@ -24,6 +24,14 @@ Catppuccin for Plasma also needs the Plasma backend; the theme module alone does
 
 nixpkgs' `catppuccin-kde` asks for a capitalised cursor theme name, while `catppuccin-cursors` installs a lowercase one. Plasma matches the name exactly, so the theme module creates aliases until nixpkgs catches up.
 
+## Remote desktop
+
+Plasma's desktop manager module already installs KRdp, so the repository adds no package for it. The server listens on 3389 on every interface; the firewall admits that port only on the tailnet, beside SSH.
+
+Switching it on happens once per machine in System Settings → Remote desktop: add a user, whose password KWallet keeps, then enable the server and its autostart. That autostart is a user unit, so the server runs only inside a Plasma session; a logged-out desktop cannot be reached over RDP.
+
+Connect from another machine in the tailnet to `d-mk4.tailc1fcc5.ts.net:3389` with Remmina or any other RDP client.
+
 ## Lock screen
 
 SDDM draws the login screen and kscreenlocker draws the lock screen. They are separate programs with separate settings, and nothing binds them together ([SDDM's maintainer on this](https://github.com/sddm/sddm/issues/721)). nixpkgs has no option over either one, so there is nowhere to put a shared decision.
