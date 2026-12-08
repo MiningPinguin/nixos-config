@@ -26,7 +26,6 @@
       support32Bit = true;
     };
     pulse.enable = true;
-    jack.enable = true;
   };
 
   # Bluetooth: pulls in bluez, so bluetoothctl and btmon are around too
