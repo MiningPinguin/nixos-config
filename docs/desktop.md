@@ -6,6 +6,19 @@ The desktop module is the shared graphical base. The Plasma module adds the sess
 
 Discord starts minimised through a KDE autostart entry, because it is a graphical application that wants the session. KDE Connect has no entry there because its Plasma setting already installs one.
 
+## Discord
+
+Discord 1.0.171 reads where its native modules live from `resources/build_info.json`. nixpkgs' wrapper still stages those modules at `~/.config/discord/<version>/modules` and leaves the module fields in that file unset, so Discord exits on startup with `Cannot find module 'discord_desktop_core'`. nixpkgs master patches the same file in `postInstall` (commit `6199c76`): `disableUpdater` keeps the updater out of the way, and `localModulesRoot` points module lookup at the Nix store. The overlay in `modules/desktop.nix` copies that step.
+
+The overlay replaces the package itself rather than the `discord` entry, so the installed package and the Exec line of the autostart entry resolve to the same patched build.
+
+A channel update does not remove the need on its own: `nixos-unstable` trails master, so it only gains the patch once the channel moves past that commit.
+
+Recheck when:
+
+- the pinned nixpkgs patches `build_info.json` in `pkgs/by-name/di/discord/linux.nix` itself, at which point the overlay goes.
+- Discord moves its module layout again, in which case the overlay has to follow nixpkgs master or be reworked.
+
 ## Panels
 
 The panel layout is declared in a module. plasma-manager applies it with a startup script on the next login after a rebuild, which replaces panel edits made by hand. The file is the source of truth, not the running session.

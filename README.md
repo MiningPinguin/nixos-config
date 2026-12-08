@@ -54,7 +54,7 @@ The README is the overview. The pages under `docs/` hold the reasoning and the o
 |---|---|
 | [Architecture](docs/architecture.md) | How the flake, hosts, channels and modules fit together |
 | [Operations](docs/operations.md) | Rebuilding, updating inputs and the login update report |
-| [Desktop](docs/desktop.md) | Plasma, panels, Catppuccin and the lock-screen limitation |
+| [Desktop](docs/desktop.md) | Plasma, panels, Catppuccin, Discord and the lock-screen limitation |
 | [Development](docs/development.md) | Toolchains, VSCodium, JetBrains IDEs and Android |
 | [Local models](docs/local-models.md) | Socket activation, on-demand loading and the GPU caveat |
 | [Syncthing](docs/syncthing.md) | Why shares and ignore rules are declared in Nix |

@@ -4,8 +4,31 @@
 # mkDefault in services.graphical-desktop. Nothing here sets it, and nothing
 # should have to. docs/architecture.md says what depends on it and what to
 # check if it stops being true.
-{ pkgs, user, ... }:
 {
+  pkgs,
+  user,
+  ...
+}:
+{
+  # Discord 1.0.171 needs build_info.json's module root; docs/desktop.md says why and when to drop this.
+  nixpkgs.overlays = [
+    (final: prev: {
+      discord = prev.discord.override {
+        unwrappedDiscord = prev.discord.passthru.unwrappedDiscord.overrideAttrs (old: {
+          nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ final.jq ];
+          postInstall = ''
+            for app in $out/opt/*/; do
+              jq --arg root "''${app}modules" \
+                '. + { disableUpdater: true, localModulesRoot: $root }' \
+                "$app/resources/build_info.json" > build_info.json
+              install -m444 build_info.json "$app/resources/build_info.json"
+            done
+          '' + (old.postInstall or "");
+        });
+      };
+    })
+  ];
+
   services.xserver = {
     enable = true;
     xkb.layout = "us";
