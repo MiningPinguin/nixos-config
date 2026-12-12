@@ -74,9 +74,11 @@ in
 {
   systemd.sockets.llm = {
     wantedBy = [ "sockets.target" ];
-    listenStreams = [ "127.0.0.1:${toString port}" ];
+    listenStreams = [ "0.0.0.0:${toString port}" ];
   };
 
+  networking.firewall.allowedTCPPorts = [ port ];
+  
   # Activated by llm.socket (same name). Starting it pulls llama-swap up.
   systemd.services.llm = {
     requires = [ "llama-swap.service" ];
