@@ -13,6 +13,7 @@
     zip
 
     # Living in a shell
+    gh
     htop
     tmux
     tree
