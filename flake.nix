@@ -1,5 +1,11 @@
 {
   inputs = {
+    # Secrets, decrypted at activation.
+    agenix = {
+      url = "github:ryantm/agenix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Stable: servers
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
     home-manager = {

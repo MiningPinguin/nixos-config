@@ -1,10 +1,13 @@
 # d-mk4: desktop with a plasma session, used for development and gaming.
+{ inputs, ... }:
 {
   imports = [
+    inputs.agenix.nixosModules.default
     ./boot.nix
     ./hardware-configuration.nix
     ./llm.nix
     ./network.nix
+    ./secrets.nix
     ./storage.nix
     ../../modules/common.nix
     ../../modules/user.nix

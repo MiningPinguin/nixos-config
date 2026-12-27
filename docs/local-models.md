@@ -31,6 +31,14 @@ ssh -L 8080:127.0.0.1:8080 miningpinguin@d-mk4
 
 See [Network](network.md#tailnet-ssh).
 
+## OpenRouter
+
+The same OpenCode config carries OpenRouter beside the local provider, so both sets of models are selectable. OpenCode reads OpenRouter's catalog itself; only the provider and its key are configured here.
+
+The key is a secret, decrypted to `/run/agenix/openrouter-api-key` at boot. See [Secrets](secrets.md).
+
+The default model stays local, so a session leaves the machine only when an OpenRouter model is picked.
+
 ## Graphics
 
 The stack uses Vulkan, so it needs hardware graphics. This config never sets that on purpose: the desktop's X server makes nixpkgs turn it on. If the Vulkan drivers stop loading, see [Architecture](architecture.md#hardware-graphics).

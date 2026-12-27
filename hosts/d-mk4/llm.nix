@@ -107,24 +107,30 @@ in
   home-manager.users.${user} = {
     home.packages = [ pkgs.llama-cpp-vulkan ];
 
-    # opencode: one provider, every model above.
+    # opencode: the local models above, plus OpenRouter's catalog.
     xdg.configFile."opencode/opencode.json".text = builtins.toJSON {
       "$schema" = "https://opencode.ai/config.json";
       model = "llama/${defaultModel}";
-      provider.llama = {
-        npm = "@ai-sdk/openai-compatible";
-        name = "llama.cpp (local)";
-        options = {
-          baseURL = "http://127.0.0.1:${toString port}/v1";
-          timeout = false; # the first request waits for a model to load
-        };
-        models = lib.mapAttrs (_: m: {
-          name = m.title;
-          limit = {
-            context = m.context;
-            output = 8192;
+      provider = {
+        llama = {
+          npm = "@ai-sdk/openai-compatible";
+          name = "llama.cpp (local)";
+          options = {
+            baseURL = "http://127.0.0.1:${toString port}/v1";
+            timeout = false; # the first request waits for a model to load
           };
-        }) modelsWith;
+          models = lib.mapAttrs (_: m: {
+            name = m.title;
+            limit = {
+              context = m.context;
+              output = 8192;
+            };
+          }) modelsWith;
+        };
+        openrouter = {
+          name = "OpenRouter";
+          options.apiKey = "{file:/run/agenix/openrouter-api-key}";
+        };
       };
     };
   };
